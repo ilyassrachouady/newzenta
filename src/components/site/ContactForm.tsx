@@ -59,7 +59,7 @@ export function ContactForm() {
   });
 
   const onSubmit = async (_values: FormValues) => {
-    // Frontend-only for the demo. Wire to an API route or Lovable server function later.
+    // Frontend-only for the demo. Wire to an API route later.
     await new Promise((r) => setTimeout(r, 900));
     setSubmitted(true);
     reset();
