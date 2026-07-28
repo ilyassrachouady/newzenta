@@ -22,8 +22,7 @@ export const services: Service[] = [
       "Passerelles et supports",
       "Montage sur site",
     ],
-    image:
-      "https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1600&q=80",
+    image: "https://loremflickr.com/1600/1200/steel,framework,construction/all?lock=11",
     alt: "Charpente métallique en cours de montage sur un chantier industriel",
   },
   {
@@ -39,8 +38,7 @@ export const services: Service[] = [
       "Supports métalliques",
       "Pièces sur mesure",
     ],
-    image:
-      "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=80",
+    image: "https://loremflickr.com/1600/1200/welding,metal,fabrication/all?lock=22",
     alt: "Chaudronnier soudant une pièce métallique dans un atelier industriel",
   },
   {
@@ -56,8 +54,7 @@ export const services: Service[] = [
       "Maintenance et adaptation",
       "Installation sur site",
     ],
-    image:
-      "https://images.unsplash.com/photo-1590274853856-f22d5ee3d228?auto=format&fit=crop&w=1600&q=80",
+    image: "https://loremflickr.com/1600/1200/pipeline,industrial,pipes/all?lock=33",
     alt: "Réseau de tuyauterie industrielle dans une installation technique",
   },
 ];

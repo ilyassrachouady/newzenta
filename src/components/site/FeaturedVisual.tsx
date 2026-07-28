@@ -17,7 +17,7 @@ export function FeaturedVisual() {
     <section ref={ref} className="relative h-[80vh] min-h-[520px] overflow-hidden bg-industrial">
       <motion.div style={{ x }} className="absolute inset-0 -left-[8%] -right-[8%]">
         <img
-          src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=2400&q=80"
+          src="https://loremflickr.com/2400/1400/steel,structure,construction/all?lock=2"
           alt="Structure métallique en cours de montage sur site"
           className="h-full w-full object-cover"
           loading="lazy"

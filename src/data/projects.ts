@@ -14,8 +14,7 @@ export const projects: Project[] = [
     number: "01",
     title: "Structure métallique industrielle",
     category: "Charpente",
-    image:
-      "https://images.unsplash.com/photo-1519558260268-cde7e03a0152?auto=format&fit=crop&w=1600&q=80",
+    image: "https://loremflickr.com/1600/1000/steel,structure,warehouse/all?lock=101",
     alt: "Grande structure métallique industrielle en construction",
     size: "featured",
   },
@@ -24,8 +23,7 @@ export const projects: Project[] = [
     number: "02",
     title: "Installation de tuyauterie technique",
     category: "Tuyauterie",
-    image:
-      "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1200&q=80",
+    image: "https://loremflickr.com/1000/1400/industrial,pipes,plant/all?lock=102",
     alt: "Installation de tuyauterie industrielle sur site technique",
     size: "tall",
   },
@@ -34,8 +32,7 @@ export const projects: Project[] = [
     number: "03",
     title: "Fabrication métallique sur mesure",
     category: "Chaudronnerie",
-    image:
-      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+    image: "https://loremflickr.com/1000/1400/metal,fabrication,workshop/all?lock=103",
     alt: "Pièce de chaudronnerie fabriquée sur mesure",
     size: "tall",
   },
@@ -44,8 +41,7 @@ export const projects: Project[] = [
     number: "04",
     title: "Ossature pour bâtiment professionnel",
     category: "Bâtiments industriels",
-    image:
-      "https://images.unsplash.com/photo-1590644365607-1c9a5f6f6b3c?auto=format&fit=crop&w=1800&q=80",
+    image: "https://loremflickr.com/1800/1000/steel,building,construction/all?lock=104",
     alt: "Ossature métallique d'un bâtiment industriel professionnel",
     size: "wide",
   },

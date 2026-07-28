@@ -12,7 +12,7 @@ export function Hero() {
           initial={{ scale: 1.15, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 2, ease }}
-          src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=80"
+          src="https://loremflickr.com/2400/1600/steel,structure,industrial/all?lock=1"
           alt="Vue cinématique d'une structure métallique industrielle"
           className="h-full w-full object-cover"
           loading="eager"

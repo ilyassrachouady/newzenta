@@ -58,7 +58,7 @@ export function Intro() {
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-                src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80"
+                src="https://loremflickr.com/1000/1200/welding,sparks,metal/all?lock=3"
                 alt="Ouvrier soudeur travaillant sur une structure métallique"
                 className="h-full w-full object-cover"
                 loading="lazy"
