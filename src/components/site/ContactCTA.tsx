@@ -1,55 +1,43 @@
-import { motion } from "framer-motion";
-import { ArrowRight, MessageCircle, Phone, Mail } from "lucide-react";
-import { company, mailUrl, telUrl, whatsappUrl } from "@/config/company";
+import { ArrowRight, Phone } from "lucide-react";
+import { company, telUrl } from "@/config/company";
+import { FadeIn } from "./SectionHeading";
 
 export function ContactCTA() {
   return (
-    <section className="relative overflow-hidden bg-industrial py-28 md:py-36">
-      {/* Welding glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[120px] weld-glow" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-weld/30 blur-[80px] weld-glow" />
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-20" />
+    <section className="relative overflow-hidden bg-navy py-16 sm:py-20 md:py-24">
+      <div className="pointer-events-none absolute inset-0 grid-tech-dark opacity-50" aria-hidden />
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/3 bg-gradient-to-l from-deep/80 to-transparent lg:block" aria-hidden />
+      <div className="absolute left-0 top-0 h-1 w-24 bg-safety" aria-hidden />
 
-      <div className="relative mx-auto max-w-[1100px] px-6 text-center lg:px-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9 }}
-          className="mx-auto max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-offwhite md:text-6xl lg:text-7xl"
-        >
-          Un projet de construction<br />
-          <span className="metallic-text">métallique ?</span>
-        </motion.h2>
-        <p className="mx-auto mt-8 max-w-2xl text-base text-light-steel md:text-lg">
-          Présentez-nous votre besoin. Nous vous recontacterons pour étudier
-          les premières informations techniques de votre projet.
-        </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-3 rounded-sm bg-primary px-7 py-4 text-sm font-medium uppercase tracking-widest text-primary-foreground transition-transform hover:scale-[1.02]"
-          >
-            Demander une étude
-            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-sm border border-white/25 px-7 py-4 text-sm font-medium uppercase tracking-widest text-offwhite transition-colors hover:border-primary hover:text-primary"
-          >
-            <MessageCircle size={16} /> Écrire sur WhatsApp
-          </a>
-        </div>
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 border-t border-white/10 pt-8 text-sm text-light-steel">
-          <a href={telUrl} className="inline-flex items-center gap-2 hover:text-primary">
-            <Phone size={14} className="text-primary" /> {company.phone}
-          </a>
-          <a href={mailUrl} className="inline-flex items-center gap-2 hover:text-primary">
-            <Mail size={14} className="text-primary" /> {company.email}
-          </a>
-        </div>
+      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
+        <FadeIn className="max-w-3xl">
+          <p className="text-eyebrow text-safety">Un projet à étudier ?</p>
+          <h2 className="mt-4 font-display text-[clamp(1.75rem,6.5vw,2.75rem)] font-semibold tracking-tight text-balance text-white sm:mt-5">
+            Parlons de votre besoin en construction métallique
+          </h2>
+          <p className="mt-4 max-w-2xl text-[1.05rem] leading-[1.7] text-white/75 sm:mt-5 md:text-[1.125rem]">
+            Transmettez les premières informations de votre projet afin d&apos;échanger sur
+            sa nature, ses dimensions et les travaux recherchés.
+          </p>
+          <div className="mt-7 flex w-full max-w-md flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:flex-wrap">
+            <a
+              href="#contact"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-safety px-5 text-sm font-semibold text-white transition-colors hover:bg-[#e07d1c] sm:w-auto"
+            >
+              Demander un devis
+              <ArrowRight size={16} aria-hidden />
+            </a>
+            <a
+              href={telUrl}
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-white/25 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto"
+            >
+              <Phone size={16} aria-hidden />
+              <span className="sm:hidden">Appeler</span>
+              <span className="hidden sm:inline">Appeler le {company.phone}</span>
+              <span className="sr-only sm:hidden">{company.phone}</span>
+            </a>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

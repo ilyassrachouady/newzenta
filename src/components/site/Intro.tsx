@@ -1,95 +1,80 @@
-import { motion } from "framer-motion";
-import { AnimatedHeading, SectionLabel } from "./SectionHeading";
-
-const principles = [
-  { n: "01", t: "Précision", d: "Chaque assemblage est étudié pour répondre exactement aux exigences du projet." },
-  { n: "02", t: "Maîtrise technique", d: "De l'étude aux finitions, les étapes sont contrôlées à chaque niveau." },
-  { n: "03", t: "Fiabilité", d: "Un travail structuré et durable, adapté aux environnements industriels." },
-];
+import { ArrowRight } from "lucide-react";
+import { company } from "@/config/company";
+import { media } from "@/data/media";
+import { services } from "@/data/services";
+import { AnimatedHeading, FadeIn, SectionLabel } from "./SectionHeading";
 
 export function Intro() {
   return (
-    <section id="expertise" className="relative bg-offwhite py-24 text-industrial md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        <div className="grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
+    <section id="qui-sommes-nous" className="bg-white py-16 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
+        <SectionLabel number="01">Qui sommes-nous</SectionLabel>
+
+        <div className="mt-8 grid items-start gap-10 sm:mt-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionLabel number="01">Notre savoir-faire</SectionLabel>
-            <AnimatedHeading className="mt-6 text-industrial">
-              Des structures solides.<br />
-              <span className="text-steel">Une exécution précise.</span>
+            <AnimatedHeading>
+              Une entreprise claire
+              <br />
+              dans ses métiers
             </AnimatedHeading>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-industrial/70 md:text-lg">
-              Nous accompagnons les entreprises et porteurs de projets dans la
-              conception et la réalisation de solutions métalliques adaptées à
-              leurs contraintes techniques, fonctionnelles et industrielles.
-            </p>
-
-            <div className="mt-14 space-y-8 border-t border-industrial/15 pt-10">
-              {principles.map((p, i) => (
-                <motion.div
-                  key={p.t}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.7 }}
-                  className="grid grid-cols-[auto_1fr] gap-6"
-                >
-                  <span className="text-mono text-xs text-primary">{p.n}</span>
-                  <div>
-                    <h3 className="font-display text-xl text-industrial">{p.t}</h3>
-                    <p className="mt-2 text-sm text-industrial/60">{p.d}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <FadeIn className="mt-8" delay={0.08}>
+              <ul className="space-y-3 border-t border-line pt-6">
+                {services.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href="#activites"
+                      className="group inline-flex min-h-11 items-center gap-2.5 text-[0.95rem] font-semibold text-steel-blue hover:text-navy sm:text-base"
+                    >
+                      <span className="text-eyebrow text-safety">{s.number}</span>
+                      {s.title}
+                      <ArrowRight
+                        size={14}
+                        className="opacity-60 transition-opacity sm:opacity-0 sm:group-hover:opacity-100"
+                        aria-hidden
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </FadeIn>
           </div>
 
-          {/* Right image with steel-frame reveal */}
-          <div className="relative">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              className="relative aspect-[4/5] overflow-hidden bg-graphite"
-            >
-              <motion.img
-                initial={{ scale: 1.2 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-                src="https://loremflickr.com/1000/1200/welding,sparks,metal/all?lock=3"
-                alt="Ouvrier soudeur travaillant sur une structure métallique"
-                className="h-full w-full object-cover"
+          <FadeIn delay={0.1} className="space-y-6">
+            <div>
+              <p className="text-[1.05rem] leading-[1.7] text-muted-ink md:text-[1.1rem]">
+                {company.name} intervient dans trois domaines complémentaires : la{" "}
+                <strong className="font-semibold text-navy">charpente métallique</strong>,
+                la{" "}
+                <strong className="font-semibold text-navy">chaudronnerie industrielle</strong>{" "}
+                et la{" "}
+                <strong className="font-semibold text-navy">tuyauterie industrielle</strong>.
+              </p>
+              <p className="mt-5 text-[1.05rem] leading-[1.7] text-muted-ink md:text-[1.1rem]">
+                Chaque demande est étudiée selon les caractéristiques du projet et les
+                informations communiquées. L&apos;objectif : une réponse claire, adaptée,
+                et fidèle au périmètre convenu.
+              </p>
+              <a
+                href="#moyens"
+                className="mt-6 inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-steel-blue hover:text-navy"
+              >
+                Comment nous intervenons
+                <ArrowRight size={14} aria-hidden />
+              </a>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-line shadow-[0_12px_30px_rgba(16,44,68,0.06)]">
+              <img
+                src={media.metalDetail.src}
+                alt={media.metalDetail.alt}
+                width={1200}
+                height={800}
                 loading="lazy"
+                decoding="async"
+                className="aspect-[16/10] w-full object-cover"
               />
-              <motion.div
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3, duration: 1 }}
-                className="absolute inset-x-6 top-6 h-px origin-left bg-primary"
-              />
-              <motion.div
-                initial={{ scaleY: 0 }}
-                whileInView={{ scaleY: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 1 }}
-                className="absolute left-6 inset-y-6 w-px origin-top bg-primary"
-              />
-              <div className="absolute bottom-6 left-6 flex items-center gap-3 text-offwhite">
-                <span className="h-2 w-2 rounded-full bg-primary" />
-                <span className="text-mono text-[10px]">Atelier · assemblage</span>
-              </div>
-            </motion.div>
-            {/* Dimension marks */}
-            <div className="text-mono absolute -left-2 top-1/2 -translate-y-1/2 -rotate-90 text-[9px] text-industrial/40">
-              Hauteur libre
             </div>
-            <div className="text-mono absolute -right-2 top-1/2 -translate-y-1/2 rotate-90 text-[9px] text-industrial/40">
-              Portée technique
-            </div>
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

@@ -2,47 +2,61 @@ export type Project = {
   id: string;
   number: string;
   title: string;
-  category: string;
+  category: "Charpente" | "Chaudronnerie" | "Tuyauterie";
   image: string;
   alt: string;
-  size: "featured" | "tall" | "wide" | "square";
 };
 
+/** Illustrative imagery only — not presented as completed ZENTA projects. */
 export const projects: Project[] = [
   {
     id: "p1",
     number: "01",
-    title: "Structure métallique industrielle",
+    title: "Structure métallique",
     category: "Charpente",
-    image: "https://loremflickr.com/1600/1000/steel,structure,warehouse/all?lock=101",
-    alt: "Grande structure métallique industrielle en construction",
-    size: "featured",
+    image: "/images/applications/app-01-charpente.jpg",
+    alt: "Exemple illustratif — charpente et structure métallique",
   },
   {
     id: "p2",
     number: "02",
-    title: "Installation de tuyauterie technique",
+    title: "Réseau de tuyauterie",
     category: "Tuyauterie",
-    image: "https://loremflickr.com/1000/1400/industrial,pipes,plant/all?lock=102",
-    alt: "Installation de tuyauterie industrielle sur site technique",
-    size: "tall",
+    image: "/images/applications/app-02-tuyauterie.jpg",
+    alt: "Exemple illustratif — réseau de tuyauterie industrielle",
   },
   {
     id: "p3",
     number: "03",
-    title: "Fabrication métallique sur mesure",
+    title: "Assemblage et soudure",
     category: "Chaudronnerie",
-    image: "https://loremflickr.com/1000/1400/metal,fabrication,workshop/all?lock=103",
-    alt: "Pièce de chaudronnerie fabriquée sur mesure",
-    size: "tall",
+    image: "/images/applications/app-03-soudure.jpg",
+    alt: "Exemple illustratif — soudure et assemblage métallique",
   },
   {
     id: "p4",
     number: "04",
-    title: "Ossature pour bâtiment professionnel",
-    category: "Bâtiments industriels",
-    image: "https://loremflickr.com/1800/1000/steel,building,construction/all?lock=104",
-    alt: "Ossature métallique d'un bâtiment industriel professionnel",
-    size: "wide",
+    title: "Montage de structure",
+    category: "Charpente",
+    image: "/images/applications/app-04-montage.jpg",
+    alt: "Exemple illustratif — montage de structure métallique",
+  },
+  {
+    id: "p5",
+    number: "05",
+    title: "Installation technique",
+    category: "Tuyauterie",
+    image: "/images/applications/app-05-installation.jpg",
+    alt: "Exemple illustratif — installation technique industrielle",
+  },
+  {
+    id: "p6",
+    number: "06",
+    title: "Transformation métallique",
+    category: "Chaudronnerie",
+    image: "/images/applications/app-06-transformation.jpg",
+    alt: "Exemple illustratif — transformation de pièces métalliques",
   },
 ];
+
+export const projectFilters = ["Tous", "Charpente", "Chaudronnerie", "Tuyauterie"] as const;

@@ -1,65 +1,95 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/projects";
-import { AnimatedHeading, SectionLabel } from "./SectionHeading";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { company } from "@/config/company";
+import { projectFilters, projects } from "@/data/projects";
+import { AnimatedHeading, FadeIn, SectionLabel } from "./SectionHeading";
 
-function ProjectCard({ p, className = "" }: { p: typeof projects[number]; className?: string }) {
-  return (
-    <motion.a
-      href="#contact"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8 }}
-      className={`group relative block overflow-hidden bg-graphite ${className}`}
-    >
-      <img
-        src={p.image}
-        alt={p.alt}
-        loading="lazy"
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-industrial/95 via-industrial/30 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-industrial/0 transition-colors duration-500 group-hover:bg-industrial/40" />
-      <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8">
-        <div className="flex items-start justify-between">
-          <span className="text-mono text-[10px] text-primary">{p.number}</span>
-          <span className="text-mono text-[10px] text-light-steel">{p.category}</span>
-        </div>
-        <div>
-          <h3 className="font-display text-xl text-offwhite md:text-2xl">{p.title}</h3>
-          <div className="mt-4 flex items-center gap-2 text-mono text-[11px] text-primary opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-            Voir le projet <ArrowUpRight size={14} />
-          </div>
-        </div>
-      </div>
-    </motion.a>
-  );
-}
+type Filter = (typeof projectFilters)[number];
 
 export function Projects() {
-  const [featured, tall1, tall2, wide] = projects;
+  const [filter, setFilter] = useState<Filter>("Tous");
+  const filtersRef = useRef<HTMLDivElement>(null);
+
+  const filtered = useMemo(
+    () =>
+      filter === "Tous" ? projects : projects.filter((p) => p.category === filter),
+    [filter],
+  );
+
+  useEffect(() => {
+    const el = filtersRef.current?.querySelector<HTMLElement>(`[data-filter="${filter}"]`);
+    el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [filter]);
+
   return (
-    <section id="realisations" className="relative bg-industrial py-24 md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <SectionLabel number="05">Réalisations</SectionLabel>
-            <AnimatedHeading className="mt-6 max-w-3xl text-offwhite">
-              Des réalisations qui parlent<br />par leur structure.
+    <section id="realisations" className="bg-surface py-16 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <SectionLabel number="06">Galerie</SectionLabel>
+            <AnimatedHeading className="mt-5 sm:mt-6">
+              Réalisations et exemples de projets
             </AnimatedHeading>
+            <p className="mt-4 text-[1.05rem] leading-[1.7] text-muted-ink sm:mt-5">
+              Sélection d&apos;images illustratives — elles ne représentent pas des
+              réalisations nominatives de {company.name}.
+            </p>
           </div>
-          <p className="max-w-sm text-mono text-[10px] leading-relaxed text-steel">
-            Images de démonstration — elles seront remplacées par les réalisations
-            de l'entreprise.
-          </p>
+
+          <div
+            ref={filtersRef}
+            role="tablist"
+            aria-label="Filtrer par activité"
+            className="flex gap-2 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] snap-x snap-mandatory [&::-webkit-scrollbar]:hidden"
+          >
+            {projectFilters.map((item) => {
+              const active = item === filter;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  role="tab"
+                  data-filter={item}
+                  aria-selected={active}
+                  onClick={() => setFilter(item)}
+                  className={`min-h-11 shrink-0 snap-start rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+                    active
+                      ? "border-navy bg-navy text-white"
+                      : "border-line bg-white text-navy/70 hover:border-steel-blue hover:text-steel-blue"
+                  }`}
+                >
+                  {item}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mt-16 grid gap-4 md:grid-cols-3 md:grid-rows-[420px_320px]">
-          <ProjectCard p={featured} className="md:col-span-2 md:row-span-1" />
-          <ProjectCard p={tall1} className="md:row-span-2" />
-          <ProjectCard p={tall2} />
-          <ProjectCard p={wide} />
+        <div className="mt-10 grid gap-4 min-[420px]:grid-cols-2 sm:mt-12 sm:gap-5 lg:grid-cols-3">
+          {filtered.map((project, i) => (
+            <FadeIn key={project.id} delay={i * 0.04}>
+              <article className="group relative overflow-hidden rounded-2xl border border-line bg-navy shadow-[0_8px_24px_rgba(16,44,68,0.06)]">
+                <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[5/6]">
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                    width={1400}
+                    height={1680}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 [@media(hover:hover)]:group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                    <span className="text-eyebrow text-safety">{project.number}</span>
+                    <h3 className="mt-2 font-display text-xl font-semibold text-white sm:text-[1.35rem]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-white/70">{project.category}</p>
+                  </div>
+                </div>
+              </article>
+            </FadeIn>
+          ))}
         </div>
       </div>
     </section>

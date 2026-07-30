@@ -1,8 +1,8 @@
 export const navigation = [
   { label: "Accueil", href: "#accueil" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Services", href: "#services" },
+  { label: "Qui sommes-nous", href: "#qui-sommes-nous" },
+  { label: "Nos activités", href: "#activites" },
+  { label: "Nos moyens", href: "#moyens" },
   { label: "Réalisations", href: "#realisations" },
-  { label: "Méthode", href: "#methode" },
   { label: "Contact", href: "#contact" },
 ] as const;

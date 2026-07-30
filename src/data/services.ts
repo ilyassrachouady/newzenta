@@ -1,9 +1,13 @@
+import { media } from "./media";
+
 export type Service = {
   id: string;
   number: string;
   title: string;
+  shortLabel: string;
+  tagline: string;
   description: string;
-  capabilities: string[];
+  scope: string[];
   image: string;
   alt: string;
 };
@@ -13,48 +17,48 @@ export const services: Service[] = [
     id: "charpente",
     number: "01",
     title: "Charpente métallique",
+    shortLabel: "Charpente métallique",
+    tagline: "Structures et ossatures en acier",
     description:
-      "Conception, fabrication et montage de structures métalliques adaptées aux bâtiments industriels, commerciaux et techniques.",
-    capabilities: [
-      "Ossatures métalliques",
-      "Hangars et bâtiments industriels",
-      "Extensions",
-      "Passerelles et supports",
-      "Montage sur site",
+      "Nous étudions et réalisons des structures métalliques pour bâtiments, extensions et installations professionnelles — ossatures, charpentes et éléments porteurs adaptés à votre besoin.",
+    scope: [
+      "Ossatures et charpentes métalliques",
+      "Bâtiments et extensions à structure acier",
+      "Éléments porteurs et supports structurels",
     ],
-    image: "https://loremflickr.com/1600/1200/steel,framework,construction/all?lock=11",
-    alt: "Charpente métallique en cours de montage sur un chantier industriel",
+    image: media.steelWarehouse.src,
+    alt: media.steelWarehouse.alt,
   },
   {
     id: "chaudronnerie",
     number: "02",
     title: "Chaudronnerie industrielle",
+    shortLabel: "Chaudronnerie",
+    tagline: "Transformation et assemblage du métal",
     description:
-      "Fabrication et assemblage d'éléments métalliques sur mesure pour répondre aux contraintes spécifiques de chaque installation.",
-    capabilities: [
-      "Cuves et réservoirs",
-      "Trémies",
-      "Gaines",
-      "Supports métalliques",
-      "Pièces sur mesure",
+      "Nous réalisons la transformation, le découpage, le soudage et l'assemblage de pièces métalliques selon les plans et caractéristiques que vous nous communiquez.",
+    scope: [
+      "Découpe et préparation des pièces",
+      "Soudage et assemblage métallique",
+      "Éléments et pièces selon plans transmis",
     ],
-    image: "https://loremflickr.com/1600/1200/welding,metal,fabrication/all?lock=22",
-    alt: "Chaudronnier soudant une pièce métallique dans un atelier industriel",
+    image: media.weldingCloseup.src,
+    alt: media.weldingCloseup.alt,
   },
   {
     id: "tuyauterie",
     number: "03",
     title: "Tuyauterie industrielle",
+    shortLabel: "Tuyauterie industrielle",
+    tagline: "Réseaux et installations de tuyauterie",
     description:
-      "Installation et assemblage de réseaux de tuyauterie destinés aux environnements industriels et techniques.",
-    capabilities: [
-      "Réseaux industriels",
-      "Assemblage et soudage",
-      "Supports de tuyauterie",
-      "Maintenance et adaptation",
-      "Installation sur site",
+      "Nous intervenons sur des projets de tuyauterie industrielle : pose, assemblage et adaptation de réseaux selon la nature du projet et les exigences du site.",
+    scope: [
+      "Assemblage et pose de réseaux",
+      "Supports et raccordements métalliques",
+      "Adaptations selon contraintes du site",
     ],
-    image: "https://loremflickr.com/1600/1200/pipeline,industrial,pipes/all?lock=33",
-    alt: "Réseau de tuyauterie industrielle dans une installation technique",
+    image: media.industrialPiping.src,
+    alt: media.industrialPiping.alt,
   },
 ];

@@ -1,17 +1,20 @@
 import { MessageCircle } from "lucide-react";
 import { whatsappUrl } from "@/config/company";
+import { useMobileUi } from "./mobile-ui";
 
 export function WhatsAppButton() {
+  const { menuOpen } = useMobileUi();
+  if (menuOpen) return null;
+
   return (
     <a
       href={whatsappUrl}
       target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Contacter sur WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl shadow-black/40 transition-transform hover:scale-110"
+      rel="noreferrer"
+      aria-label="Contacter via WhatsApp"
+      className="fixed z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 md:bottom-6 md:right-6 md:h-14 md:w-14 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))]"
     >
-      <MessageCircle size={24} />
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-30" />
+      <MessageCircle size={22} aria-hidden />
     </a>
   );
 }

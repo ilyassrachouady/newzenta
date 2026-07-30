@@ -1,63 +1,86 @@
+import { media } from "./media";
+
 export const processSteps = [
   {
     number: "01",
-    title: "Analyse du besoin",
+    title: "Analyse de la demande",
     description:
-      "Comprendre les contraintes techniques, fonctionnelles et opérationnelles du projet.",
+      "Collecte des informations, plans, dimensions et contraintes communiqués afin de cadrer clairement le besoin et le type d'intervention attendu.",
   },
   {
     number: "02",
-    title: "Étude et préparation",
+    title: "Proposition",
     description:
-      "Définir la solution, les matériaux, les assemblages et l'organisation des travaux.",
+      "Préparation d'une réponse adaptée aux caractéristiques du projet, au périmètre discuté et aux éléments techniques transmis.",
   },
   {
     number: "03",
-    title: "Fabrication",
+    title: "Préparation",
     description:
-      "Préparer et assembler les éléments métalliques avec précision.",
+      "Validation des éléments nécessaires avant le lancement des travaux, puis organisation des étapes de fabrication et de montage.",
   },
   {
     number: "04",
-    title: "Installation",
+    title: "Réalisation",
     description:
-      "Coordonner le transport, le montage et les interventions sur site.",
-  },
-  {
-    number: "05",
-    title: "Contrôle et livraison",
-    description:
-      "Vérifier la conformité de l'exécution avant la remise du projet.",
+      "Exécution selon le périmètre et les conditions convenus, avec un suivi cohérent jusqu'à la finalisation de l'intervention.",
   },
 ] as const;
 
-export const sectors = [
-  "Industrie",
-  "Logistique",
-  "Bâtiments professionnels",
-  "Infrastructures techniques",
-  "Extensions et aménagements métalliques",
-] as const;
+export type MeansTab = {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  points: string[];
+  image: string;
+  alt: string;
+};
 
-export const advantages = [
+export const meansTabs: MeansTab[] = [
   {
-    title: "Solutions adaptées au projet",
+    id: "etude",
+    label: "Étude et préparation",
+    title: "Étude et préparation",
     description:
-      "Chaque étude est conçue en fonction des contraintes techniques du site et de l'usage final.",
+      "Avant toute intervention, nous analysons votre demande, les documents transmis et les contraintes du projet pour cadrer clairement le besoin.",
+    points: [
+      "Lecture des plans et informations fournis",
+      "Identification des contraintes communiquées",
+      "Clarification du périmètre d'intervention",
+      "Préparation d'une réponse adaptée",
+    ],
+    image: media.blueprintsTools.src,
+    alt: media.blueprintsTools.alt,
   },
   {
-    title: "Coordination des étapes",
+    id: "fabrication",
+    label: "Fabrication",
+    title: "Fabrication",
     description:
-      "De l'analyse à la livraison, un suivi structuré assure la cohérence du projet.",
+      "Préparation et assemblage des éléments métalliques selon les besoins et informations validés avec vous.",
+    points: [
+      "Préparation des éléments métalliques",
+      "Assemblage selon les caractéristiques validées",
+      "Contrôle des pièces avant mise en œuvre",
+      "Organisation des étapes de production",
+    ],
+    image: media.weldingCloseup.src,
+    alt: media.weldingCloseup.alt,
   },
   {
-    title: "Travail précis et structuré",
+    id: "montage",
+    label: "Montage",
+    title: "Montage",
     description:
-      "Fabrication et montage réalisés selon des standards techniques rigoureux.",
+      "Organisation des opérations de montage selon la nature du projet et les conditions du site.",
+    points: [
+      "Planification des opérations de montage",
+      "Adaptation aux conditions du site",
+      "Mise en place des éléments préparés",
+      "Suivi du périmètre convenu",
+    ],
+    image: media.metalScaffoldStructure.src,
+    alt: media.metalScaffoldStructure.alt,
   },
-  {
-    title: "Accompagnement professionnel",
-    description:
-      "Un interlocuteur dédié pour comprendre votre besoin et proposer une réponse claire.",
-  },
-] as const;
+];

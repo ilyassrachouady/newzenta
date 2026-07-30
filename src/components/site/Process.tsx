@@ -1,52 +1,44 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 import { processSteps } from "@/data/process";
-import { AnimatedHeading, SectionLabel } from "./SectionHeading";
+import { AnimatedHeading, FadeIn, SectionLabel } from "./SectionHeading";
 
 export function Process() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 30%"] });
-  const height = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
   return (
-    <section id="methode" className="relative bg-offwhite py-24 text-industrial md:py-32">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-10">
-        <div className="max-w-3xl">
-          <SectionLabel number="04">Méthode</SectionLabel>
-          <AnimatedHeading className="mt-6 text-industrial">
-            Une méthode structurée<br />à chaque étape.
+    <section id="methode" className="bg-white py-16 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
+        <div className="max-w-2xl">
+          <SectionLabel number="05">Méthode</SectionLabel>
+          <AnimatedHeading className="mt-5 sm:mt-6">
+            Une méthode claire, du besoin à l&apos;intervention
           </AnimatedHeading>
         </div>
 
-        <div ref={ref} className="relative mt-20 pl-8 md:pl-0">
-          {/* Rail */}
-          <div className="absolute left-4 top-0 h-full w-px bg-industrial/15 md:left-1/2" />
-          <motion.div
-            style={{ height }}
-            className="absolute left-4 top-0 w-px origin-top bg-primary md:left-1/2"
+        <div className="relative mt-12 sm:mt-16">
+          <div
+            className="absolute bottom-4 left-7 top-4 w-[3px] bg-steel-blue/50 md:hidden"
+            aria-hidden
           />
-
-          <ol className="space-y-16">
-            {processSteps.map((s, i) => {
-              const right = i % 2 === 1;
-              return (
-                <motion.li
-                  key={s.number}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7 }}
-                  className="relative grid md:grid-cols-2 md:gap-16"
-                >
-                  <span className="absolute left-4 top-2 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-primary ring-4 ring-offwhite md:left-1/2" />
-                  <div className={`${right ? "md:col-start-2" : ""}`}>
-                    <div className="text-mono text-[11px] text-primary">Étape {s.number}</div>
-                    <h3 className="mt-3 font-display text-2xl text-industrial md:text-3xl">{s.title}</h3>
-                    <p className="mt-3 max-w-md text-sm text-industrial/70">{s.description}</p>
+          <div
+            className="absolute left-0 right-0 top-7 hidden h-[3px] bg-steel-blue/50 md:block"
+            aria-hidden
+          />
+          <ol className="grid gap-8 md:grid-cols-4 md:gap-8">
+            {processSteps.map((step, i) => (
+              <FadeIn key={step.number} delay={i * 0.06} className="relative">
+                <li className="flex gap-4 md:block">
+                  <div className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-steel-blue bg-white font-display text-lg font-bold text-steel-blue shadow-[0_0_0_6px_#fff] md:mb-8 md:h-16 md:w-16 md:text-xl">
+                    {step.number}
                   </div>
-                </motion.li>
-              );
-            })}
+                  <div className="min-w-0 pt-2 md:pt-0">
+                    <h3 className="font-display text-xl font-semibold text-navy md:text-[1.35rem]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-[1.02rem] leading-[1.7] text-muted-ink">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              </FadeIn>
+            ))}
           </ol>
         </div>
       </div>

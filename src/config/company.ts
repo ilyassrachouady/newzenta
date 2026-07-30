@@ -7,7 +7,7 @@ export const company = {
   descriptionShort:
     "Charpente métallique, chaudronnerie et tuyauterie industrielle au Maroc.",
   country: "Maroc",
-  city: "Casablanca",
+  // city: editable when a verified address is confirmed
   language: "fr",
   contactName: "Bouagad Abdelkader",
   phone: "+212 661 528 384",
