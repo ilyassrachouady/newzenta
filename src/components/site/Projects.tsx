@@ -8,6 +8,7 @@ type Filter = (typeof projectFilters)[number];
 export function Projects() {
   const [filter, setFilter] = useState<Filter>("Tous");
   const filtersRef = useRef<HTMLDivElement>(null);
+  const hasInteracted = useRef(false);
 
   const filtered = useMemo(
     () =>
@@ -16,6 +17,8 @@ export function Projects() {
   );
 
   useEffect(() => {
+    // Skip on mount so filter centering doesn't scroll the page mid-load.
+    if (!hasInteracted.current) return;
     const el = filtersRef.current?.querySelector<HTMLElement>(`[data-filter="${filter}"]`);
     el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [filter]);
@@ -50,7 +53,10 @@ export function Projects() {
                   role="tab"
                   data-filter={item}
                   aria-selected={active}
-                  onClick={() => setFilter(item)}
+                  onClick={() => {
+                    hasInteracted.current = true;
+                    setFilter(item);
+                  }}
                   className={`min-h-11 shrink-0 snap-start rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                     active
                       ? "border-navy bg-navy text-white"

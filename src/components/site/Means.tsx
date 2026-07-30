@@ -8,8 +8,12 @@ export function Means() {
   const [active, setActive] = useState(meansTabs[0].id);
   const current = meansTabs.find((t) => t.id === active) ?? meansTabs[0];
   const tablistRef = useRef<HTMLDivElement>(null);
+  const hasInteracted = useRef(false);
 
   useEffect(() => {
+    // Only horizontally center a tab after the user picks one — never on mount
+    // (scrollIntoView would otherwise jump the page to this mid-page section).
+    if (!hasInteracted.current) return;
     const el = tablistRef.current?.querySelector<HTMLElement>(`[data-tab="${active}"]`);
     el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [active]);
@@ -43,7 +47,10 @@ export function Means() {
                 aria-selected={isActive}
                 id={`tab-${tab.id}`}
                 aria-controls={`panel-${tab.id}`}
-                onClick={() => setActive(tab.id)}
+                onClick={() => {
+                  hasInteracted.current = true;
+                  setActive(tab.id);
+                }}
                 className={`min-h-11 shrink-0 snap-start rounded-lg px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${
                   isActive
                     ? "bg-navy text-white shadow-sm"
